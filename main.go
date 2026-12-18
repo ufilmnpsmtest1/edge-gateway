@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/google/uuid"
 	"github.com/gorilla/mux"
 	"github.com/spf13/cobra"
 	"golang.org/x/net/http2"
@@ -22,6 +23,12 @@ func main() {
 		Short: "Contoso Edge Gateway",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			router := mux.NewRouter()
+			router.Use(func(next http.Handler) http.Handler {
+				return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					w.Header().Set("X-Request-Id", uuid.NewString())
+					next.ServeHTTP(w, r)
+				})
+			})
 			router.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 				fmt.Fprint(w, `{"status":"ok"}`)
 			})
