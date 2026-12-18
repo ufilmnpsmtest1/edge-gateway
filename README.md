@@ -10,3 +10,7 @@ go build
 ```
 
 Dependencies are pinned in `go.mod` and `go.sum`.
+
+## Configuration
+
+`PAYMENTS_API_URL` names the Payments API (default `http://localhost:5080`).
